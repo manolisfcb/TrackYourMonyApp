@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:track_your_mony_app/models/expense.dart';
 import 'package:track_your_mony_app/widgets/expenses_list.dart';
@@ -38,15 +39,55 @@ class _ExpensesState extends State<Expenses> {
     ),
   ];
 
-  void _addExpense() {
+  void _openAddExpenseOverlay() {
     showModalBottomSheet(
+      isScrollControlled: true,
       context: context,
-      builder: (ctx) => const NewExpense(),
+      builder: (ctx) => NewExpense(onAddExpense: _addExpense),
+    );
+  }
+
+  void _addExpense(Expense expense) {
+    setState(() {
+      registeredExpenses.add(expense);
+    });
+  }
+
+  void _removeExpense(Expense expense) {
+    final expenseIndex = registeredExpenses.indexOf(expense);
+    setState(() {
+      registeredExpenses.remove(expense);
+    });
+
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      duration: const Duration(seconds: 3),
+      content: Text('Expense deleted.'),
+      action: SnackBarAction(label: "Undo",
+       onPressed: () {
+        setState(() {
+          registeredExpenses.insert(expenseIndex, expense);
+        });
+       },
+      ),
+
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+
+    Widget mainContent = const Center(
+      child: Text('No expenses found. Start adding some!'),
+    );
+
+    if (registeredExpenses.isNotEmpty) {
+      mainContent = ExpensesList(
+        expenses: registeredExpenses, 
+        onRemoveExpense: _removeExpense,
+      );
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Expenses Screen'),
@@ -54,14 +95,17 @@ class _ExpensesState extends State<Expenses> {
         centerTitle: true,
 
         actions: [
-          IconButton(onPressed: _addExpense, icon: const Icon(Icons.add)),
+          IconButton(onPressed: _openAddExpenseOverlay, icon: const Icon(Icons.add)),
         ],
       ),
       body: Column(
         children: [
           Text('Welcome to Track Your Money App!'),
           Text("The chart will be here soon."),
-          Expanded(child: ExpensesList(expenses: registeredExpenses)),
+          Expanded(
+            child: mainContent
+            )
+
         ],
       ),
     );
