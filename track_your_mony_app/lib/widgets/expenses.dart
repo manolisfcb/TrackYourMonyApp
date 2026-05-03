@@ -1,9 +1,11 @@
 
+import 'dart:ffi';
+
 import 'package:flutter/material.dart';
 import 'package:track_your_mony_app/models/expense.dart';
 import 'package:track_your_mony_app/widgets/expenses_list.dart';
 import 'package:track_your_mony_app/widgets/new_expense.dart';
-
+import 'package:track_your_mony_app/widgets/chart/chart.dart';
 class Expenses extends StatefulWidget {
   const Expenses({super.key});
 
@@ -100,8 +102,7 @@ class _ExpensesState extends State<Expenses> {
       ),
       body: Column(
         children: [
-          Text('Welcome to Track Your Money App!'),
-          Text("The chart will be here soon."),
+          Chart(expenses: registeredExpenses),
           Expanded(
             child: mainContent
             )
