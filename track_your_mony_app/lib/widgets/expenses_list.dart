@@ -16,6 +16,13 @@ class ExpensesList extends StatelessWidget {
     return ListView.builder(
       itemCount: expenses.length,
       itemBuilder: (context, index) => Dismissible(
+        background: Container(
+          color: Theme.of(context).colorScheme.error.withOpacity(0.75),
+          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          alignment: Alignment.centerRight,
+          padding: const EdgeInsets.only(right: 20),
+          child: const Icon(Icons.delete, color: Colors.white,),
+        ),
         key: ValueKey(expenses[index]),
         onDismissed: (direction) {
           if (onRemoveExpense != null) {

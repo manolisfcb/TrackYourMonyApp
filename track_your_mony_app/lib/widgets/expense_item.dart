@@ -17,6 +17,7 @@ class ExpenseItem extends StatelessWidget {
           horizontal: 20,
           vertical: 16.0),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start ,
           children: [
             Text(
               expense.title,
