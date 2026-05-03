@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:track_your_mony_app/widgets/expenses.dart';
+import 'package:flutter/services.dart'; // for SystemChrome.setPreferredOrientations
 
 var kColorScheme = ColorScheme.fromSeed(seedColor: const Color(0xFF6750A4));
 var kDarkColorScheme = ColorScheme.fromSeed(
@@ -7,7 +8,13 @@ var kDarkColorScheme = ColorScheme.fromSeed(
   brightness: Brightness.dark,
 );
 
+
+
 void main() {
+  // WidgetsFlutterBinding.ensureInitialized();
+  // SystemChrome.setPreferredOrientations([
+  //   DeviceOrientation.portraitUp,
+  // ]).then((_) {
   runApp( MaterialApp(
         darkTheme: ThemeData.dark().copyWith(
           colorScheme: kDarkColorScheme,
@@ -84,5 +91,5 @@ void main() {
         home: Expenses()
     ),
   );
-
+  // });
 }
